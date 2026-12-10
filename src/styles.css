@@ -1,0 +1,256 @@
+:root {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f2f2ef;
+  background: #090909;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ink: #f2f2ef;
+  --muted: #898985;
+  --line: #292927;
+  --ground: #090909;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--ground);
+  background-image: linear-gradient(90deg, transparent calc(100% - 1px), rgb(255 255 255 / 2%) 100%);
+  background-size: 25% 100%;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.site-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 0 7.2vw;
+}
+
+.site-header {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Courier New', monospace;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 27px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #6e6e69;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.site-nav {
+  display: flex;
+  height: 100%;
+  gap: clamp(18px, 3.2vw, 48px);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  transition: color 160ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--ink);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-index {
+  color: #62625e;
+  font-size: 9px;
+}
+
+.page-content {
+  display: flex;
+  width: min(100%, 980px);
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 0 124px;
+  animation: arrive 420ms ease both;
+}
+
+.eyebrow {
+  margin: 0 0 32px 5px;
+  color: var(--muted);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  padding: 0 7px;
+  color: #555550;
+}
+
+h1 {
+  max-width: 920px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(76px, 13vw, 190px);
+  font-weight: 400;
+  line-height: 0.88;
+}
+
+h1.about-heading {
+  max-width: 850px;
+  font-size: clamp(48px, 7.2vw, 104px);
+  line-height: 1.02;
+}
+
+.page-rule {
+  display: flex;
+  width: min(100%, 440px);
+  gap: 7px;
+  margin: 54px 0 0 5px;
+}
+
+.page-rule span {
+  height: 2px;
+  flex: 1;
+  background: #494945;
+}
+
+.page-rule span:first-child {
+  background: var(--ink);
+}
+
+.site-footer {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: #777772;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-shell {
+    padding: 0 22px;
+  }
+
+  .site-header {
+    min-height: 82px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 17px;
+  }
+
+  .site-nav {
+    height: auto;
+    gap: 26px;
+  }
+
+  .nav-link {
+    min-height: 24px;
+    font-size: 11px;
+  }
+
+  .page-content {
+    padding: 88px 0 100px;
+  }
+
+  .eyebrow {
+    margin-bottom: 25px;
+    font-size: 10px;
+  }
+
+  h1 {
+    font-size: clamp(68px, 19vw, 112px);
+  }
+
+  h1.about-heading {
+    font-size: clamp(43px, 11vw, 66px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
