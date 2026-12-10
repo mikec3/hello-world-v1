@@ -118,11 +118,6 @@ a:focus-visible {
   transform: scaleX(1);
 }
 
-.nav-index {
-  color: #62625e;
-  font-size: 9px;
-}
-
 .page-content {
   display: flex;
   width: min(100%, 980px);

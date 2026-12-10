@@ -32,7 +32,7 @@ export default function App() {
           <span>HELLO WORLD</span>
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          {Object.entries(pages).map(([id, item], index) => (
+          {Object.entries(pages).map(([id, item]) => (
             <button
               className={`nav-link${activePage === id ? ' is-active' : ''}`}
               type="button"
@@ -40,7 +40,6 @@ export default function App() {
               aria-current={activePage === id ? 'page' : undefined}
               onClick={() => setActivePage(id)}
             >
-              <span className="nav-index">0{index + 1}</span>
               {item.label}
             </button>
           ))}
