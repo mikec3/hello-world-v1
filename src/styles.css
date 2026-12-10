@@ -157,6 +157,89 @@ h1.about-heading {
   line-height: 1.02;
 }
 
+.contact-content {
+  width: min(100%, 720px);
+}
+
+.contact-heading {
+  max-width: none;
+  margin-bottom: 38px;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 1;
+}
+
+.contact-form {
+  display: grid;
+  width: min(100%, 560px);
+  gap: 20px;
+}
+
+.contact-field {
+  display: grid;
+  gap: 9px;
+  color: var(--muted);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  border: 1px solid #494945;
+  border-radius: 0;
+  background: #10100f;
+  color: var(--ink);
+  padding: 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.contact-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.contact-submit {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #6e6e69;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.contact-submit:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.contact-feedback {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.contact-feedback.is-error {
+  color: #e1b5b5;
+}
+
 .page-rule {
   display: flex;
   width: min(100%, 440px);
@@ -236,6 +319,11 @@ h1.about-heading {
 
   h1.about-heading {
     font-size: clamp(43px, 11vw, 66px);
+  }
+
+  .contact-heading {
+    margin-bottom: 30px;
+    font-size: clamp(48px, 12vw, 66px);
   }
 }
 

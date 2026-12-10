@@ -11,9 +11,55 @@ const pages = {
   },
   contact: {
     label: 'Contact',
-    content: "Don't",
   },
 };
+
+function ContactForm() {
+  const [status, setStatus] = useState('idle');
+  const [submittedName, setSubmittedName] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get('name') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+
+    if (!name || !message) {
+      setStatus('error');
+      return;
+    }
+
+    setSubmittedName(name);
+    setStatus('success');
+  }
+
+  return (
+    <div className="contact-content">
+      <h1 className="contact-heading">Say hello.</h1>
+      <form className="contact-form" onSubmit={handleSubmit} noValidate>
+        <label className="contact-field" htmlFor="contact-name">
+          Your name
+          <input id="contact-name" name="name" type="text" maxLength="80" required />
+        </label>
+        <label className="contact-field" htmlFor="contact-message">
+          Your message
+          <textarea id="contact-message" name="message" rows="5" maxLength="1000" required />
+        </label>
+        {status === 'error' && (
+          <p className="contact-feedback is-error" role="alert">
+            Please enter both your name and a message.
+          </p>
+        )}
+        <button className="contact-submit" type="submit">Send message</button>
+        {status === 'success' && (
+          <p className="contact-feedback" role="status">
+            Thanks, {submittedName}. This demo does not send or store messages yet.
+          </p>
+        )}
+      </form>
+    </div>
+  );
+}
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
@@ -48,12 +94,18 @@ export default function App() {
 
       <section className="page-content" aria-live="polite" key={activePage}>
         <p className="eyebrow">A small beginning <span> / </span> {page.label}</p>
-        <h1 className={activePage === 'about' ? 'about-heading' : ''}>{page.content}</h1>
-        <div className="page-rule" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
+        {activePage === 'contact' ? (
+          <ContactForm />
+        ) : (
+          <>
+            <h1 className={activePage === 'about' ? 'about-heading' : ''}>{page.content}</h1>
+            <div className="page-rule" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+          </>
+        )}
       </section>
 
       <footer className="site-footer">
