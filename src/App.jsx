@@ -58,7 +58,7 @@ export default function App() {
       </section>
 
       <footer className="site-footer">
-        <span>MADE TO BEGIN</span>
+        <span>BUILT WITH REACT + VITE</span>
         <span>01 — 03</span>
       </footer>
     </main>
