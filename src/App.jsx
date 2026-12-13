@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { saveContactMessage } from './firebase.js';
 
 const pages = {
   home: {
@@ -18,19 +19,29 @@ function ContactForm() {
   const [status, setStatus] = useState('idle');
   const [submittedName, setSubmittedName] = useState('');
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
     const name = String(formData.get('name') ?? '').trim();
     const message = String(formData.get('message') ?? '').trim();
+    const website = String(formData.get('website') ?? '').trim();
 
-    if (!name || !message) {
-      setStatus('error');
+    if (!name || !message || name.length > 80 || message.length > 1000) {
+      setStatus('validation-error');
       return;
     }
 
-    setSubmittedName(name);
-    setStatus('success');
+    setStatus('submitting');
+
+    try {
+      await saveContactMessage({ name, message, website });
+      formElement.reset();
+      setSubmittedName(name);
+      setStatus('success');
+    } catch {
+      setStatus(import.meta.env.VITE_FIREBASE_PROJECT_ID ? 'error' : 'not-configured');
+    }
   }
 
   return (
@@ -45,15 +56,32 @@ function ContactForm() {
           Your message
           <textarea id="contact-message" name="message" rows="5" maxLength="1000" required />
         </label>
-        {status === 'error' && (
+        <input
+          className="contact-honeypot"
+          name="website"
+          type="text"
+          tabIndex="-1"
+          autoComplete="off"
+          aria-hidden="true"
+        />
+        {status === 'validation-error' && (
           <p className="contact-feedback is-error" role="alert">
-            Please enter both your name and a message.
+            Please enter both your name and a message. Check the field limits and try again.
           </p>
         )}
-        <button className="contact-submit" type="submit">Send message</button>
+        {(status === 'error' || status === 'not-configured') && (
+          <p className="contact-feedback is-error" role="alert">
+            {status === 'not-configured'
+              ? 'The contact service is not configured yet.'
+              : "We couldn't save your message. Please try again later."}
+          </p>
+        )}
+        <button className="contact-submit" type="submit" disabled={status === 'submitting'}>
+          {status === 'submitting' ? 'Saving...' : 'Send message'}
+        </button>
         {status === 'success' && (
           <p className="contact-feedback" role="status">
-            Thanks, {submittedName}. This demo does not send or store messages yet.
+            Thanks, {submittedName}. Your message was saved.
           </p>
         )}
       </form>

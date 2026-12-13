@@ -3,3 +3,7 @@ dist/
 .DS_Store
 .env*
 !.env.example
+functions/node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
