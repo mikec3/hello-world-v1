@@ -171,17 +171,33 @@ The callable function enforces Firebase App Check, validates and trims the input
 
 ## Publish the frontend to Cloudflare Workers
 
-The current site is served from a `workers.dev` Worker, and deployments are being triggered manually in the Cloudflare dashboard. The frontend and Firebase backend deploy separately: publishing the Worker does not deploy the Firebase Function.
+The site is served from a Cloudflare Worker using static assets. The frontend and Firebase backend deploy separately: publishing the Worker does not deploy the Firebase Function. This project uses Cloudflare Workers Builds connected to GitHub; build settings live separately from Worker runtime settings.
 
-1. Ensure `.env.local` contains the Firebase web config. To create a production build locally, Vite can use the same ignored values in `.env.local`:
+### Configure Git-based builds
 
-   ```sh
-   npm run build
-   ```
+1. In Cloudflare, open **Workers & Pages**, select the `hello-world-v1` Worker, then choose **Settings > Build**.
+2. Confirm the production branch is `main` and the build command is `npm run build`. Keep the working deploy command and static-assets configuration already set up for this Worker.
+3. Under **Build variables and secrets**, add these five variables using the corresponding values from your local, Git-ignored `.env.local` file:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_APP_ID`
+   - `VITE_FIREBASE_APP_CHECK_SITE_KEY`
+4. Add them as build variables for **Production**. Add the same values for **Preview** only if you intend to use preview builds. Do not add `VITE_FIREBASE_APP_CHECK_DEBUG_TOKEN`; it is for local development only.
+5. Save the settings, then start a new build or retry the latest build. The new settings take effect on the next build. Once it finishes, open the `workers.dev` site, submit a test message, and verify that it appears in **Firestore Database > Data > contactMessages**.
 
-2. Upload or deploy the generated `dist/` assets using the existing Worker workflow in the Cloudflare dashboard. If Cloudflare builds from source instead, configure the build command as `npm run build` and supply the `VITE_FIREBASE_*` values as build-time environment variables.
-3. Trigger the manual deployment and wait for it to complete. Visit the `workers.dev` site and submit a test message. Verify the record in Firestore.
-4. For later frontend changes, rebuild and manually deploy again. For backend or Firestore rule changes, run the relevant `firebase deploy` command separately.
+The **Runtime variables and secrets** panel is not the right place for these values. Cloudflare disables runtime bindings for a Worker that only serves static assets. The `VITE_` values are read by Vite during the build and embedded into the browser JavaScript, so they are public configuration, not secrets. Never put service-account keys, reCAPTCHA secret keys, or passwords in these variables.
+
+### Build and upload locally
+
+If you are not using Workers Builds for a deployment, put the Firebase web configuration in your ignored `.env.local`, run `npm run build`, then upload/deploy the generated `dist/` assets using the Worker workflow. Do not upload `.env.local` or the whole project as a substitute for the built assets.
+
+For backend or Firestore rule changes, deploy separately from the project root:
+
+```sh
+firebase use hello-world
+firebase deploy --only firestore:rules,functions
+```
 
 ## How to grow this project
 
